@@ -182,7 +182,9 @@
       .field {
         aspect-ratio: 16 / 10; width: 100%;
         transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.21, 1);
+        overflow: hidden; background: #101418;
       }
+      .field img { width: 100%; height: 100%; object-fit: cover; display: block; }
       a.row:hover .field { transform: scale(1.035); }
       .row h3 {
         font-family: var(--serif); font-weight: 500;
@@ -391,62 +393,10 @@
       <main class="catalogue" id="catalogue">
         <div class="catalogue-head">
           <h2>The catalogue</h2>
-          <p>Six patterns so far, and one more tomorrow. Every pattern ships in both orientations.</p>
+          <p id="catalogue-count">Patterns so far, and one more tomorrow. Every pattern ships in both orientations.</p>
         </div>
 
-        <div class="row">
-          <div class="field f-network" role="img" aria-label="Blue particle network pattern"></div>
-          <div>
-            <h3>Blue Particle Network</h3>
-            <p class="meta">1920 × 1080 · 1080 × 1920 · 15 s</p>
-          </div>
-          <p class="tag">In Vol. 1</p>
-        </div>
-
-        <div class="row">
-          <div class="field f-sphere" role="img" aria-label="Blue 3D particle sphere pattern"></div>
-          <div>
-            <h3>Blue Particle Sphere</h3>
-            <p class="meta">1920 × 1080 · 1080 × 1920 · 15 s</p>
-          </div>
-          <p class="tag">In Vol. 1</p>
-        </div>
-
-        <div class="row">
-          <div class="field f-wave" role="img" aria-label="Purple dot wave pattern"></div>
-          <div>
-            <h3>Purple Dot Wave</h3>
-            <p class="meta">1920 × 1080 · 1080 × 1920 · 15 s</p>
-          </div>
-          <p class="tag">In Vol. 1</p>
-        </div>
-
-        <div class="row">
-          <div class="field f-grid" role="img" aria-label="Teal neon grid pattern"></div>
-          <div>
-            <h3>Teal Neon Grid</h3>
-            <p class="meta">1920 × 1080 · 1080 × 1920 · 15 s</p>
-          </div>
-          <p class="tag">In Vol. 1</p>
-        </div>
-
-        <div class="row">
-          <div class="field f-window" role="img" aria-label="Golden window light pattern"></div>
-          <div>
-            <h3>Golden Window Light</h3>
-            <p class="meta">1920 × 1080 · 1080 × 1920 · 15 s</p>
-          </div>
-          <p class="tag">In Vol. 1</p>
-        </div>
-
-        <a class="row" href="https://metaforakecil.gumroad.com/l/vjmnte" target="_blank" rel="noopener">
-          <div class="field f-topo" role="img" aria-label="Dark green topographic lines pattern"></div>
-          <div>
-            <h3>Dark Green Topographic Lines</h3>
-            <p class="meta">1920 × 1080 · 1080 × 1920 · 15 s</p>
-          </div>
-          <p class="tag">$3<small>on Gumroad&nbsp;↗</small></p>
-        </a>
+        <div id="catalogue-rows"></div>
 
         <section class="bundle" aria-label="Seamless Motion Backgrounds Vol. 1">
           <div>
@@ -494,6 +444,51 @@
         </div>
       </div>
     </footer>
+
+    <script>
+      // The catalogue reads catalogue.json, so a new pattern only needs
+      // one new entry there and its cover in covers/. No page edit.
+      (function () {
+        var box = document.getElementById("catalogue-rows");
+        var count = document.getElementById("catalogue-count");
+        var words = ["Zero","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten",
+                     "Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen",
+                     "Eighteen","Nineteen","Twenty"];
+        function esc(t) {
+          return String(t).replace(/[&<>"']/g, function (c) {
+            return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+          });
+        }
+        fetch("catalogue.json", { cache: "no-cache" })
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            var patterns = data.patterns || [];
+            var n = patterns.length;
+            count.textContent = (words[n] || n) + " patterns so far, and one more tomorrow. " +
+              "Every pattern ships in both orientations.";
+            box.innerHTML = patterns.map(function (p) {
+              var visual = p.cover
+                ? '<div class="field"><img src="' + esc(p.cover) + '" alt="' + esc(p.name) +
+                  ' seamless motion background" loading="lazy"></div>'
+                : '<div class="field ' + esc(p.field || "") + '" role="img" aria-label="' +
+                  esc(p.name) + ' pattern"></div>';
+              var body = visual +
+                "<div><h3>" + esc(p.name) + "</h3>" +
+                '<p class="meta">1920 \u00d7 1080 \u00b7 1080 \u00d7 1920 \u00b7 15 s</p></div>';
+              if (p.url) {
+                return '<a class="row" href="' + esc(p.url) + '" target="_blank" rel="noopener">' +
+                  body + '<p class="tag">' + esc(p.price || "") +
+                  "<small>on Gumroad&nbsp;\u2197</small></p></a>";
+              }
+              return '<div class="row">' + body +
+                '<p class="tag">' + esc(p.tag || "") + "</p></div>";
+            }).join("");
+          })
+          .catch(function () {
+            count.textContent = "The catalogue is on the store page today.";
+          });
+      })();
+    </script>
 
     <script>
       // Procedural topographic contours — the same idea the loops are made with.
