@@ -241,6 +241,62 @@
           #0c2b21;
       }
 
+      /* ---------- catalogue carousels ---------- */
+      .shelf { margin-top: clamp(40px, 7vh, 72px); }
+      .shelf:first-child { margin-top: 0; }
+      .shelf-head {
+        display: flex; align-items: flex-end; justify-content: space-between;
+        gap: 24px; flex-wrap: wrap; margin-bottom: 20px;
+      }
+      .shelf-head h3 {
+        font-family: var(--serif); font-weight: 500;
+        font-size: clamp(28px, 4vw, 44px); line-height: 1.1; margin: 0;
+      }
+      .shelf-head p { max-width: 46ch; color: var(--ink-soft); margin: 8px 0 0; font-size: 15px; }
+      .shelf-buy { display: flex; align-items: center; gap: 18px; }
+      .shelf-price { font-family: var(--serif); font-size: clamp(30px, 4vw, 44px); line-height: 1; }
+      .pill-dark {
+        display: inline-flex; align-items: center; gap: 10px;
+        background: var(--ink); color: var(--cream);
+        font-size: 15px; font-weight: 600; text-decoration: none;
+        padding: 14px 28px; border-radius: 999px;
+        transition: background 0.25s ease, transform 0.25s ease;
+      }
+      .pill-dark:hover { background: var(--lapis); transform: translateY(-1px); }
+      .rail-wrap { position: relative; }
+      .rail {
+        display: flex; gap: clamp(16px, 2.5vw, 28px);
+        overflow-x: auto; scroll-snap-type: x mandatory;
+        padding: 4px 2px 18px; scrollbar-width: none;
+      }
+      .rail::-webkit-scrollbar { display: none; }
+      .card {
+        flex: 0 0 min(340px, 82vw); scroll-snap-align: start;
+        text-decoration: none; color: inherit; display: block;
+      }
+      .card .field { aspect-ratio: 16 / 10; }
+      a.card:hover .field { transform: scale(1.02); }
+      .card h4 {
+        font-family: var(--serif); font-weight: 500;
+        font-size: clamp(21px, 2.6vw, 27px); line-height: 1.15; margin: 16px 0 6px;
+        transition: color 0.2s ease;
+      }
+      a.card:hover h4 { color: var(--lapis); }
+      .card .meta { font-size: 13px; color: var(--ink-soft); margin: 0; }
+      .card .tag { font-size: 14px; font-weight: 600; margin: 10px 0 0; }
+      .card .tag small { font-weight: 400; color: var(--ink-soft); margin-left: 8px; }
+      a.card .tag { color: var(--lapis); }
+      .rail-nav { display: flex; gap: 10px; margin-top: 2px; }
+      .rail-btn {
+        width: 44px; height: 44px; border-radius: 999px; cursor: pointer;
+        border: 1px solid var(--hairline); background: transparent; color: var(--ink);
+        font-size: 18px; line-height: 1; display: grid; place-items: center;
+        transition: background 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+      }
+      .rail-btn:hover { background: var(--ink); color: var(--cream); }
+      .rail-btn[disabled] { opacity: 0.3; cursor: default; }
+      .rail-btn[disabled]:hover { background: transparent; color: var(--ink); }
+
       /* ---------- bundle ---------- */
       .bundle {
         margin-top: clamp(48px, 8vh, 80px);
@@ -398,19 +454,6 @@
 
         <div id="catalogue-rows"></div>
 
-        <section class="bundle" aria-label="Seamless Motion Backgrounds Vol. 1">
-          <div>
-            <h3>The first five, together.</h3>
-            <p>
-              Seamless Motion Backgrounds Vol. 1. Five patterns, ten loops,
-              horizontal and vertical, ready to sit quietly behind your work.
-            </p>
-          </div>
-          <div class="buy">
-            <span class="price">$9</span>
-            <a class="pill-cream" href="https://metaforakecil.gumroad.com/l/hsqsfz" target="_blank" rel="noopener">Get Vol. 1&nbsp;→</a>
-          </div>
-        </section>
       </main>
     </div>
 
@@ -446,8 +489,9 @@
     </footer>
 
     <script>
-      // The catalogue reads catalogue.json, so a new pattern only needs
-      // one new entry there and its cover in covers/. No page edit.
+      // The catalogue reads catalogue.json. Patterns with a bundle id sit in
+      // that bundle's carousel, the rest sit in the daily singles carousel.
+      // A new bundle only needs one entry in bundles and its patterns tagged.
       (function () {
         var box = document.getElementById("catalogue-rows");
         var count = document.getElementById("catalogue-count");
@@ -459,30 +503,72 @@
             return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
           });
         }
+        function card(p) {
+          var visual = p.cover
+            ? '<div class="field"><img src="' + esc(p.cover) + '" alt="' + esc(p.name) +
+              ' seamless motion background" loading="lazy"></div>'
+            : '<div class="field ' + esc(p.field || "") + '" role="img" aria-label="' +
+              esc(p.name) + ' pattern"></div>';
+          var body = visual + "<h4>" + esc(p.name) + "</h4>" +
+            '<p class="meta">1920 \u00d7 1080 \u00b7 1080 \u00d7 1920 \u00b7 15 s</p>';
+          if (p.url) {
+            return '<a class="card" href="' + esc(p.url) + '" target="_blank" rel="noopener">' +
+              body + '<p class="tag">' + esc(p.price || "") +
+              "<small>on Gumroad&nbsp;\u2197</small></p></a>";
+          }
+          return '<div class="card">' + body + "</div>";
+        }
+        function shelf(title, line, buyHtml, patterns) {
+          if (!patterns.length) return "";
+          return '<section class="shelf"><div class="shelf-head"><div><h3>' + esc(title) +
+            "</h3>" + (line ? "<p>" + esc(line) + "</p>" : "") + "</div>" + buyHtml +
+            '</div><div class="rail-wrap"><div class="rail">' +
+            patterns.map(card).join("") + "</div></div>" +
+            '<div class="rail-nav">' +
+            '<button class="rail-btn" type="button" data-dir="-1" aria-label="Previous patterns">\u2190</button>' +
+            '<button class="rail-btn" type="button" data-dir="1" aria-label="Next patterns">\u2192</button>' +
+            "</div></section>";
+        }
         fetch("catalogue.json", { cache: "no-cache" })
           .then(function (r) { return r.json(); })
           .then(function (data) {
             var patterns = data.patterns || [];
+            var bundles = data.bundles || [];
             var n = patterns.length;
             count.textContent = (words[n] || n) + " patterns so far, and one more tomorrow. " +
               "Every pattern ships in both orientations.";
-            box.innerHTML = patterns.map(function (p) {
-              var visual = p.cover
-                ? '<div class="field"><img src="' + esc(p.cover) + '" alt="' + esc(p.name) +
-                  ' seamless motion background" loading="lazy"></div>'
-                : '<div class="field ' + esc(p.field || "") + '" role="img" aria-label="' +
-                  esc(p.name) + ' pattern"></div>';
-              var body = visual +
-                "<div><h3>" + esc(p.name) + "</h3>" +
-                '<p class="meta">1920 \u00d7 1080 \u00b7 1080 \u00d7 1920 \u00b7 15 s</p></div>';
-              if (p.url) {
-                return '<a class="row" href="' + esc(p.url) + '" target="_blank" rel="noopener">' +
-                  body + '<p class="tag">' + esc(p.price || "") +
-                  "<small>on Gumroad&nbsp;\u2197</small></p></a>";
+            var html = "";
+            bundles.forEach(function (b) {
+              var inside = patterns.filter(function (p) { return p.bundle === b.id; });
+              var buy = '<div class="shelf-buy"><span class="shelf-price">' + esc(b.price || "") +
+                '</span><a class="pill-dark" href="' + esc(b.url) +
+                '" target="_blank" rel="noopener">Get ' + esc(b.short || b.name) +
+                "&nbsp;\u2192</a></div>";
+              html += shelf(b.name, b.line, buy, inside);
+            });
+            var singles = patterns.filter(function (p) { return !p.bundle; });
+            html += shelf("Daily singles",
+              "One new pattern a day, sold on its own. Fifteen seconds, horizontal and vertical.",
+              "", singles.slice().reverse());
+            box.innerHTML = html;
+            box.querySelectorAll(".shelf").forEach(function (sh) {
+              var rail = sh.querySelector(".rail");
+              var btns = sh.querySelectorAll(".rail-btn");
+              function sync() {
+                var max = rail.scrollWidth - rail.clientWidth - 2;
+                btns[0].disabled = rail.scrollLeft <= 2;
+                btns[1].disabled = rail.scrollLeft >= max;
               }
-              return '<div class="row">' + body +
-                '<p class="tag">' + esc(p.tag || "") + "</p></div>";
-            }).join("");
+              btns.forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                  rail.scrollBy({ left: Number(btn.dataset.dir) * rail.clientWidth * 0.85,
+                                  behavior: "smooth" });
+                });
+              });
+              rail.addEventListener("scroll", sync, { passive: true });
+              window.addEventListener("resize", sync);
+              sync();
+            });
           })
           .catch(function () {
             count.textContent = "The catalogue is on the store page today.";

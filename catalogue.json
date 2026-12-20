@@ -1,35 +1,45 @@
 {
  "store": "https://metaforakecil.gumroad.com",
+ "bundles": [
+  {
+   "id": "vol-1",
+   "name": "Seamless Motion Backgrounds Vol. 1",
+   "line": "The first five, together. Five patterns, ten loops, horizontal and vertical, ready to sit quietly behind your work.",
+   "price": "$9",
+   "url": "https://metaforakecil.gumroad.com/l/hsqsfz",
+   "short": "Vol. 1"
+  }
+ ],
  "patterns": [
   {
    "name": "Blue Particle Network",
    "date": "2026-12-18",
    "field": "f-network",
-   "tag": "In Vol. 1"
+   "bundle": "vol-1"
   },
   {
    "name": "Blue Particle Sphere",
    "date": "2026-12-18",
    "field": "f-sphere",
-   "tag": "In Vol. 1"
+   "bundle": "vol-1"
   },
   {
    "name": "Purple Dot Wave",
    "date": "2026-12-18",
    "field": "f-wave",
-   "tag": "In Vol. 1"
+   "bundle": "vol-1"
   },
   {
    "name": "Teal Neon Grid",
    "date": "2026-12-18",
    "field": "f-grid",
-   "tag": "In Vol. 1"
+   "bundle": "vol-1"
   },
   {
    "name": "Golden Window Light",
    "date": "2026-12-18",
    "field": "f-window",
-   "tag": "In Vol. 1"
+   "bundle": "vol-1"
   },
   {
    "name": "Dark Green Topographic Lines",
