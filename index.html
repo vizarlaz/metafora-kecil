@@ -100,6 +100,9 @@
         transition: background 0.25s ease, transform 0.25s ease;
       }
       .pill:hover { background: var(--lapis); transform: translateY(-1px); }
+      .arrow { width: 14px; height: 14px; flex: none; vertical-align: -2px; }
+      a .arrow { margin-left: 6px; }
+      .pill .arrow, .pill-dark .arrow, .pill-outline .arrow, .pill-cream .arrow { margin-left: 0; }
       .quiet-link {
         font-size: 15px; font-weight: 500; text-decoration: none;
         padding: 12px 2px; border-bottom: 1px solid var(--hairline);
@@ -443,7 +446,7 @@
         <a class="wordmark" href="#" aria-label="Metafora Kecil, back to top">Metafora Kecil<span class="dot">.</span></a>
         <div class="nav-links">
           <a href="#catalogue">Catalogue</a>
-          <a href="https://metaforakecil.gumroad.com" target="_blank" rel="noopener">Store&nbsp;↗</a>
+          <a href="https://metaforakecil.gumroad.com" target="_blank" rel="noopener">Store<svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg></a>
         </div>
       </nav>
 
@@ -456,7 +459,7 @@
             drawn by code, one new pattern a day.
           </p>
           <div class="hero-actions rise rise-3">
-            <a class="pill" href="https://metaforakecil.gumroad.com" target="_blank" rel="noopener">Visit the store&nbsp;→</a>
+            <a class="pill" href="https://metaforakecil.gumroad.com" target="_blank" rel="noopener">Visit the store<svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M9 4l4 4-4 4"/></svg></a>
             <a class="quiet-link" href="#catalogue">See the catalogue</a>
           </div>
         </div>
@@ -504,7 +507,7 @@
           <p class="loop-word">Loop<span class="lapis-dot">.</span></p>
           <div class="loop-bottom">
             <p>Fifteen seconds, no seam. It begins again before you notice it ended. Vertical for the feed, horizontal for the screen.</p>
-            <a class="pill-outline" href="https://metaforakecil.gumroad.com/l/vjmnte" target="_blank" rel="noopener">This pattern, $3&nbsp;↗</a>
+            <a class="pill-outline" href="https://metaforakecil.gumroad.com/l/vjmnte" target="_blank" rel="noopener">This pattern, $3<svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg></a>
           </div>
         </div>
       </div>
@@ -519,7 +522,7 @@
         </p>
         <div class="footer-row">
           <span>Indonesia · seamless loops, made daily</span>
-          <a href="https://metaforakecil.gumroad.com" target="_blank" rel="noopener">metaforakecil.gumroad.com&nbsp;↗</a>
+          <a href="https://metaforakecil.gumroad.com" target="_blank" rel="noopener">metaforakecil.gumroad.com<svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg></a>
         </div>
       </div>
     </footer>
@@ -573,8 +576,8 @@
             '</div><div class="rail-wrap"><div class="rail">' +
             patterns.map(card).join("") + "</div></div>" +
             '<div class="rail-nav">' +
-            '<button class="rail-btn" type="button" data-dir="-1" aria-label="Previous patterns">\u2190</button>' +
-            '<button class="rail-btn" type="button" data-dir="1" aria-label="Next patterns">\u2192</button>' +
+            '<button class="rail-btn" type="button" data-dir="-1" aria-label="Previous patterns"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H4M7 4L3 8l4 4"/></svg></button>' +
+            '<button class="rail-btn" type="button" data-dir="1" aria-label="Next patterns"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M9 4l4 4-4 4"/></svg></button>' +
             "</div></section>";
         }
         fetch("catalogue.json", { cache: "no-cache" })
@@ -591,7 +594,7 @@
               var buy = '<div class="shelf-buy"><span class="shelf-price">' + esc(b.price || "") +
                 '</span><a class="pill-dark" href="' + esc(b.url) +
                 '" target="_blank" rel="noopener">Get ' + esc(b.short || b.name) +
-                "&nbsp;\u2192</a></div>";
+                '<svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M9 4l4 4-4 4"/></svg></a></div>';
               html += shelf(b.name, b.line, buy, inside);
             });
             var singles = patterns.filter(function (p) { return !p.bundle; });
