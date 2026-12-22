@@ -212,6 +212,9 @@
         font-size: 13px; font-weight: 600; letter-spacing: 0.04em;
         padding: 7px 14px; border-radius: 999px;
       }
+      .newest-pattern[hidden] { display: none; }
+      .newest-label { font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--lapis); margin: 0 0 14px; }
+      .newest-pattern .free-try-media video, .newest-pattern .free-try-media img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 14px; }
       .free-try-copy h2 { font-size: clamp(36px, 4.6vw, 60px); margin-bottom: 18px; }
       .free-try-copy p { color: var(--ink-soft); font-size: 16px; max-width: 46ch; margin: 0 0 14px; }
       .free-try-list { list-style: none; margin: 0 0 30px; padding: 0; }
@@ -506,17 +509,6 @@
         </figure>
       </header>
 
-      <section class="newest" aria-label="Newest pattern">
-        <a class="hero-latest" id="hero-latest" href="https://metaforakecil.gumroad.com" target="_blank" rel="noopener" hidden>
-          <span class="hero-latest-media" id="hero-latest-media"></span>
-          <span class="hero-latest-text">
-            <small>Newest pattern</small>
-            <strong id="hero-latest-name"></strong>
-            <span id="hero-latest-price"></span>
-          </span>
-        </a>
-      </section>
-
       <section class="specs" aria-label="Loop specifications">
         <div><strong>1920 × 1080</strong><span>horizontal MP4, 30fps</span></div>
         <div><strong>1080 × 1920</strong><span>vertical MP4, 30fps</span></div>
@@ -524,6 +516,22 @@
         <div><strong>About 35 Mb/s</strong><span>no text, logo, or watermark</span></div>
       </section>
 
+
+      <section class="free-try newest-pattern" id="newest-pattern" aria-label="Newest pattern" hidden>
+        <div class="free-try-media" id="hero-latest-media"></div>
+        <div class="free-try-copy">
+          <p class="newest-label">Newest pattern</p>
+          <h2 id="hero-latest-name"></h2>
+          <p>The latest pattern in the catalogue. Put it under a lyric, a quote, or a title. Both orientations are in the download.</p>
+          <ul class="free-try-list">
+            <li>1920 × 1080 and 1080 × 1920 <span>both orientations</span></li>
+            <li>15 seconds, 30fps <span>no visible join</span></li>
+            <li>No text, logo, or watermark <span>commercial use allowed</span></li>
+            <li>Price <span id="hero-latest-price">$3 on Gumroad</span></li>
+          </ul>
+          <a class="pill" id="hero-latest" href="https://metaforakecil.gumroad.com" target="_blank" rel="noopener">Get this pattern on Gumroad<svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M9 4l4 4-4 4"/></svg></a>
+        </div>
+      </section>
 
       <section class="free-try" id="free" aria-label="Free loop">
         <div class="free-try-media">
@@ -661,15 +669,14 @@
               "", singles.slice().reverse());
             box.innerHTML = html;
 
-            // newest single in the hero
+            // newest single section
             var latest = singles[singles.length - 1];
             var hero = document.getElementById("hero-latest");
             if (latest && hero) {
               hero.href = latest.url || hero.href;
               document.getElementById("hero-latest-name").textContent = latest.name;
               document.getElementById("hero-latest-price").textContent =
-                (latest.price ? latest.price + " on Gumroad" : "On Gumroad") +
-                " \u00b7 15 s, both orientations";
+                latest.price ? latest.price + " on Gumroad" : "On Gumroad";
               var media = document.getElementById("hero-latest-media");
               if (latest.preview && !reduced) {
                 media.innerHTML = '<video src="' + esc(latest.preview) + '"' +
@@ -679,7 +686,7 @@
                 media.innerHTML = '<img src="' + esc(latest.cover) + '" alt="' +
                   esc(latest.name) + ' seamless motion background">';
               }
-              hero.hidden = false;
+              document.getElementById("newest-pattern").hidden = false;
             }
 
             // play card previews only while visible
