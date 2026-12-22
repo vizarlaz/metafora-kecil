@@ -215,10 +215,10 @@
       .newest-pattern[hidden] { display: none; }
       .newest-label { font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--lapis); margin: 0 0 14px; }
       .newest-pattern .free-try-media video, .newest-pattern .free-try-media img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 14px; }
-      .free-carousel { position: relative; }
-      .free-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 14px; }
+      .free-carousel { position: relative; min-width: 0; overflow: hidden; }
+      .free-track { display: flex; width: 100%; max-width: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 14px; }
       .free-track::-webkit-scrollbar { display: none; }
-      .free-slide { flex: 0 0 100%; scroll-snap-align: start; }
+      .free-slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
       .free-slide video, .free-slide img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
       .free-nav { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
       .free-name { font-size: 15px; color: var(--ink-soft); margin-right: auto; }
