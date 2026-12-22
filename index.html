@@ -731,7 +731,10 @@
               var freeNameEl = document.getElementById("free-name");
               var freeBtn = document.getElementById("free-btn");
               function freeGo(dir) {
-                freeTrack.scrollBy({ left: dir * freeTrack.clientWidth, behavior: "smooth" });
+                var total = freeTrack.children.length;
+                var idx = Math.round(freeTrack.scrollLeft / freeTrack.clientWidth);
+                var target = (idx + dir + total) % total;
+                freeTrack.scrollTo({ left: target * freeTrack.clientWidth, behavior: "smooth" });
               }
               document.getElementById("free-prev").addEventListener("click", function () { freeGo(-1); });
               document.getElementById("free-next").addEventListener("click", function () { freeGo(1); });
