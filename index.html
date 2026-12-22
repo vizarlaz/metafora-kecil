@@ -19,7 +19,7 @@
     <meta name="description" content="Seamless motion background loops for YouTube videos, Shorts, and presentations. 15 seconds, horizontal and vertical MP4, one new pattern a day from Indonesia." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
     <style>
       :root {
         --cream: #f1e7d3;
@@ -483,6 +483,72 @@
         .rise { opacity: 1; animation: none; }
         .hero-object img { animation: none; }
         .pill, .pill-cream, .field { transition: none; }
+      }
+
+      /* ---------- design system, 25 rules adopted 2026-12-22 ---------- */
+      :root {
+        --bg: #FAF9F6; --surface: #F1E7D3; --surface-2: #E9DCBF;
+        --cream: #FAF9F6; --cream-deep: #E9DCBF;
+        --ink: #181818; --ink-soft: #57534E; --lapis: #1D3FAE;
+        --hairline: #E7E5E4; --border-strong: rgba(24, 24, 24, 0.32);
+        --dark-base: #101010; --dark-card: #191919; --dark-elevated: #242424; --dark-text: #F5F5F5;
+        --serif: "Instrument Serif", Didot, Georgia, serif;
+        --sans: "Geist", "Helvetica Neue", Arial, sans-serif;
+        --space-1: 8px; --space-2: 16px; --space-3: 24px; --space-4: 32px;
+        --space-section: clamp(64px, 10vh, 112px);
+        --radius-button: 8px; --radius-card: 12px;
+        --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.04);
+        --shadow-raised: 0 2px 8px rgba(0, 0, 0, 0.04), 0 12px 32px rgba(0, 0, 0, 0.06);
+        --text-caption: 13px; --text-body: 17px; --text-lead: 19px;
+      }
+      body { background: var(--bg); font-size: var(--text-body); line-height: 1.65; }
+      p { max-width: 65ch; }
+      .wrap { max-width: 1200px; padding: 0 24px; }
+      @media (max-width: 640px) { .wrap { padding: 0 20px; } }
+      h1, h2, .shelf-head h3, .bundle h3 { text-wrap: balance; font-weight: 400; }
+      h1 { font-size: clamp(52px, 6.5vw, 72px); line-height: 1.05; letter-spacing: -0.04em; max-width: 18ch; }
+      h2 { font-size: clamp(40px, 5vw, 64px); line-height: 1.05; letter-spacing: -0.03em; }
+      .hero { grid-template-columns: minmax(0, 45fr) minmax(0, 55fr); gap: var(--space-3); }
+      .hero-copy p { font-size: var(--text-lead); line-height: 1.6; }
+      .hero-actions { gap: var(--space-2); }
+      .pill, .pill-dark, .pill-cream, .pill-outline {
+        height: 44px; padding: 0 20px; border-radius: var(--radius-button);
+        font-size: 14px; font-weight: 500; gap: var(--space-1);
+      }
+      .pill-outline { border-color: var(--border-strong); }
+      .quiet-link { height: 44px; display: inline-flex; align-items: center; font-size: 14px; padding: 0 4px; }
+      .arrow { width: 20px; height: 20px; stroke-width: 1.75; }
+      .rail-btn { width: 44px; height: 44px; border-radius: var(--radius-button); border-color: var(--border-strong); }
+      .free-try-badge { border-radius: var(--radius-button); font-size: 13px; }
+      .newest-label, .hero-latest-text small, .card .meta, .specs span, .free-name {
+        font-size: var(--text-caption); letter-spacing: 0.06em; font-variant-numeric: tabular-nums;
+      }
+      .specs strong, .shelf-price, .bundle .price, .card .tag { font-variant-numeric: tabular-nums; }
+      .card {
+        padding: var(--space-3); border: 1px solid var(--hairline);
+        border-radius: var(--radius-card); box-shadow: var(--shadow-card);
+        background: #FFFFFF;
+      }
+      .card .field { border-radius: var(--radius-button); }
+      .rail { gap: var(--space-3); padding: 4px 2px var(--space-3); }
+      .free-track, .free-try-media video { border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
+      .catalogue { padding-top: var(--space-section); }
+      .free-try { padding: var(--space-section) 0; gap: clamp(32px, 5vw, 64px); }
+      .shelf { margin-top: clamp(48px, 8vh, 80px); }
+      footer { background: var(--dark-base); color: var(--dark-text); }
+      .loop-field { background: #0C2B21; }
+      label { display: block; font-size: 14px; font-weight: 500; margin-bottom: var(--space-1); }
+      input, select, textarea {
+        height: 44px; padding: 0 12px; border: 1px solid var(--border-strong);
+        border-radius: var(--radius-button); font: inherit; font-size: 15px; background: #FFFFFF; color: var(--ink);
+      }
+      textarea { height: auto; padding: 12px; }
+      input:focus, select:focus, textarea:focus { outline: 2px solid var(--lapis); outline-offset: 1px; border-color: var(--lapis); }
+      input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: #B3261E; }
+      input:disabled, select:disabled, textarea:disabled { background: var(--surface); color: var(--ink-soft); cursor: not-allowed; }
+      @media (max-width: 760px) {
+        .hero { grid-template-columns: 1fr; }
+        h1 { font-size: clamp(48px, 13vw, 64px); }
       }
     </style>
   </head>
