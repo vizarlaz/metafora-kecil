@@ -550,6 +550,41 @@
         .hero { grid-template-columns: 1fr; }
         h1 { font-size: clamp(48px, 13vw, 64px); }
       }
+
+      /* ---------- pattern of the day ---------- */
+      .pattern-day { padding: var(--space-section) 0 0; }
+      .pattern-day[hidden] { display: none; }
+      .pattern-day-card {
+        display: grid; grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+        gap: clamp(32px, 5vw, 64px); align-items: center;
+        padding: var(--space-3);
+        border: 1px solid var(--hairline); border-radius: var(--radius-card);
+        box-shadow: var(--shadow-card); background: #FFFFFF;
+      }
+      .pattern-day-media video, .pattern-day-media img {
+        display: block; width: 100%; height: auto; aspect-ratio: 16 / 10;
+        object-fit: cover; border-radius: var(--radius-button);
+      }
+      .pattern-day-copy .pattern-day-label {
+        font-size: var(--text-caption); font-weight: 600; letter-spacing: 0.06em;
+        text-transform: uppercase; color: var(--lapis); margin: 0 0 var(--space-2);
+        font-variant-numeric: tabular-nums;
+      }
+      .pattern-day-copy h2 { font-size: clamp(36px, 4.6vw, 56px); margin-bottom: var(--space-2); }
+      .pattern-day-copy p { color: var(--ink-soft); font-size: 16px; max-width: 46ch; margin: 0 0 var(--space-2); }
+      .pattern-day-meta { list-style: none; margin: 0 0 var(--space-3); padding: 0; }
+      .pattern-day-meta li {
+        padding: 10px 0; border-top: 1px solid var(--hairline);
+        font-size: 15px; display: flex; justify-content: space-between; gap: 20px;
+        font-variant-numeric: tabular-nums;
+      }
+      .pattern-day-meta li span { color: var(--ink-soft); text-align: right; }
+      .pattern-day-copy .pattern-day-tomorrow { font-size: var(--text-caption); color: var(--ink-soft); margin: var(--space-2) 0 0; }
+      @media (max-width: 760px) {
+        .pattern-day-card { display: block; }
+        .pattern-day-media { margin-bottom: var(--space-3); }
+        .pattern-day-meta li { flex-wrap: wrap; }
+      }
     </style>
   </head>
   <body>
@@ -629,6 +664,25 @@
             <li>Full 1080p versions <span>in the store</span></li>
           </ul>
           <a class="pill" id="free-btn" href="https://metaforakecil.gumroad.com/l/uwilmr" target="_blank" rel="noopener">Get the free loop on Gumroad<svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M9 4l4 4-4 4"/></svg></a>
+        </div>
+      </section>
+
+
+      <section class="pattern-day" id="pattern-of-day" aria-label="Pattern of the day" hidden>
+        <div class="pattern-day-card">
+          <div class="pattern-day-media" id="pattern-day-media"></div>
+          <div class="pattern-day-copy">
+            <p class="pattern-day-label">Pattern of the day &middot; <span id="pattern-day-today"></span></p>
+            <h2 id="pattern-day-name"></h2>
+            <p>One pattern from the catalogue, picked by today&rsquo;s date. Come back tomorrow and a different loop is sitting here.</p>
+            <ul class="pattern-day-meta">
+              <li>Added to the catalogue <span id="pattern-day-added"></span></li>
+              <li>1920 &times; 1080 and 1080 &times; 1920 <span>both orientations, 15 seconds</span></li>
+              <li>Price <span id="pattern-day-price">$3 on Gumroad</span></li>
+            </ul>
+            <a class="pill" id="pattern-day-link" href="https://metaforakecil.gumroad.com" target="_blank" rel="noopener">Get this pattern on Gumroad<svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M9 4l4 4-4 4"/></svg></a>
+            <p class="pattern-day-tomorrow">A different pattern tomorrow.</p>
+          </div>
         </div>
       </section>
 
@@ -770,6 +824,38 @@
               document.getElementById("newest-pattern").hidden = false;
             }
 
+
+
+            // pattern of the day: one single picked by the calendar date,
+            // rotating through the catalogue with no manual update
+            var daySection = document.getElementById("pattern-of-day");
+            var dayPool = singles.filter(function (p) { return p.url; });
+            if (daySection && dayPool.length) {
+              var now = new Date();
+              var dayNumber = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+              var pick = dayPool[((dayNumber % dayPool.length) + dayPool.length) % dayPool.length];
+              document.getElementById("pattern-day-today").textContent =
+                now.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+              document.getElementById("pattern-day-name").textContent = pick.name;
+              var added = new Date(pick.date + "T00:00:00Z");
+              document.getElementById("pattern-day-added").textContent = isNaN(added)
+                ? pick.date
+                : added.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+              document.getElementById("pattern-day-price").textContent =
+                pick.price ? pick.price + " on Gumroad" : "On Gumroad";
+              document.getElementById("pattern-day-link").href = pick.url;
+              var dayMedia = document.getElementById("pattern-day-media");
+              if (pick.preview && !reduced) {
+                dayMedia.innerHTML = '<video src="' + esc(pick.preview) + '"' +
+                  (pick.cover ? ' poster="' + esc(pick.cover) + '"' : "") +
+                  ' muted loop playsinline autoplay preload="metadata" aria-label="' +
+                  esc(pick.name) + ' seamless motion background preview"></video>';
+              } else if (pick.cover) {
+                dayMedia.innerHTML = '<img src="' + esc(pick.cover) + '" alt="' +
+                  esc(pick.name) + ' seamless motion background" loading="lazy">';
+              }
+              daySection.hidden = false;
+            }
 
             // free loop carousel: topographic plus the three sample-pack patterns
             var freeTrack = document.getElementById("free-track");
